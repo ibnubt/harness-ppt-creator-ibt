@@ -1,0 +1,59 @@
+{
+ "group": "3 fitur",
+ "about": "Daftar poin di kiri, ilustrasi besar di kanan",
+ "use": "Menjelaskan 4-5 fitur atau tugas satu pihak",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Tim Pengadaan",
+   "Bekerja di Satu Tempat"
+  ],
+  "subtitle": "Hak akses setiap fitur diatur per peran.",
+  "columns": [
+   {
+    "w": 5.6,
+    "blocks": [
+     {
+      "type": "tiles",
+      "items": [
+       {
+        "icon": "layout-dashboard",
+        "title": "Pantau pengadaan",
+        "text": "Semua pengadaan di setiap unit"
+       },
+       {
+        "icon": "list-todo",
+        "title": "Kelola proses",
+        "text": "Satu penanggung jawab sampai selesai"
+       },
+       {
+        "icon": "badge-check",
+        "title": "Persetujuan",
+        "text": "Tercatat di setiap tahap"
+       },
+       {
+        "icon": "forward",
+        "title": "Disposisi",
+        "text": "Diteruskan ke supervisor atau staf"
+       },
+       {
+        "icon": "contact",
+        "title": "Data vendor",
+        "text": "Email, telepon, dan dokumen"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 6.4,
+    "blocks": [
+     {
+      "type": "picture",
+      "image": "illustrations/dashboard-tim.png"
+     }
+    ]
+   }
+  ]
+ }
+}

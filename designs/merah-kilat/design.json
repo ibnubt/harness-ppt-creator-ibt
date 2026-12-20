@@ -1,0 +1,12 @@
+{
+  "about": "Langit pucat dengan kilatan merah dan kuning",
+  "status": "pilihan",
+  "colors": {
+    "accent": "D3263A",
+    "accent2": "F4C430",
+    "tint": "FDECEE"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

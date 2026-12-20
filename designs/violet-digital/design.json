@@ -1,0 +1,12 @@
+{
+  "about": "Ungu muda dengan garis jaringan",
+  "status": "pilihan",
+  "colors": {
+    "accent": "5B48D6",
+    "accent2": "9C8CF0",
+    "tint": "EEEBFC"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

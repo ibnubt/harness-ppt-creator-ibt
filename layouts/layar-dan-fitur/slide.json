@@ -1,0 +1,60 @@
+{
+ "group": "3 fitur",
+ "about": "Screenshot tegak di kiri, penjelasannya di kanan",
+ "use": "Menunjukkan satu layar aplikasi berbentuk tegak, mis. form atau ponsel",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Vendor Mendaftar",
+   "Lewat Satu Form"
+  ],
+  "columns": [
+   {
+    "w": 5,
+    "blocks": [
+     {
+      "type": "picture",
+      "title": "Form pendaftaran",
+      "icon": "monitor",
+      "image": "mockups/form-pendaftaran.png"
+     }
+    ]
+   },
+   {
+    "w": 7,
+    "blocks": [
+     {
+      "type": "tiles",
+      "items": [
+       {
+        "icon": "list-checks",
+        "title": "Daftar pendek",
+        "text": "Vendor diundang bila bidangnya sesuai kebutuhan"
+       },
+       {
+        "icon": "package",
+        "title": "Data produk",
+        "text": "Vendor memperbarui daftar produknya"
+       },
+       {
+        "icon": "monitor-up",
+        "title": "Ikut pengadaan",
+        "text": "Pendaftaran, penjelasan, penawaran, dan negosiasi"
+       },
+       {
+        "icon": "receipt",
+        "title": "Status tagihan",
+        "text": "Dicek sendiri oleh vendor"
+       },
+       {
+        "icon": "database",
+        "title": "Data perusahaan",
+        "text": "Diperbarui vendor secara online"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

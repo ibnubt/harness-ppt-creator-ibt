@@ -1,0 +1,21 @@
+{
+  "name": "deck-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "deck.json -> PowerPoint yang bisa diedit, dari kumpulan contoh layout dan design.",
+  "bin": { "deck": "bin/deck.js" },
+  "scripts": {
+    "test": "node bin/deck.js test",
+    "list": "node bin/deck.js list",
+    "gallery": "node bin/deck.js gallery"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.4.0",
+    "sharp": "^0.34.0"
+  }
+}

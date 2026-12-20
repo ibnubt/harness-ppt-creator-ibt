@@ -1,0 +1,84 @@
+{
+ "group": "2 ringkasan",
+ "about": "Angka kunci, daftar poin, dan satu pesan utama",
+ "use": "Slide kedua: isi deck dalam satu halaman",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Ringkasan",
+   "Aplikasi untuk Perusahaan Anda"
+  ],
+  "columns": [
+   {
+    "w": 3.6,
+    "blocks": [
+     {
+      "type": "kpis",
+      "items": [
+       {
+        "icon": "users",
+        "value": "3 pihak",
+        "label": "Tim pengadaan, user, dan vendor"
+       },
+       {
+        "icon": "workflow",
+        "value": "4 metode",
+        "label": "Dari pembelian langsung sampai tender"
+       },
+       {
+        "icon": "shield-check",
+        "value": "2 faktor",
+        "label": "Login dua langkah, akses per peran"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 4.6,
+    "blocks": [
+     {
+      "type": "tiles",
+      "title": "Yang sudah tersedia",
+      "icon": "circle-check",
+      "items": [
+       {
+        "icon": "id-card",
+        "title": "Data vendor",
+        "text": "Dokumen diperbarui vendor secara online"
+       },
+       {
+        "icon": "file-stack",
+        "title": "Pengadaan elektronik",
+        "text": "Dari persiapan sampai penetapan pemenang"
+       },
+       {
+        "icon": "badge-check",
+        "title": "Persetujuan",
+        "text": "Persetujuan tercatat di setiap tahap"
+       },
+       {
+        "icon": "receipt",
+        "title": "Status tagihan",
+        "text": "Vendor mengecek tagihannya sendiri"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 3.8,
+    "blocks": [
+     {
+      "type": "lead",
+      "icon": "building-2",
+      "label": "Untuk perusahaan Anda",
+      "sz": 20,
+      "text": "Alur dibuat sesuai kebutuhan dan SOP perusahaan",
+      "sub": "Dimulai dari pemetaan kebutuhan sebelum implementasi"
+     }
+    ]
+   }
+  ]
+ }
+}

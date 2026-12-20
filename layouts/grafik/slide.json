@@ -1,0 +1,86 @@
+{
+ "group": "6 rincian",
+ "about": "Grafik di kiri, angka penting dan kesimpulan di kanan",
+ "use": "Menunjukkan data per bulan, per unit, atau per kategori",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Pengadaan Selesai",
+   "per Bulan"
+  ],
+  "subtitle": "Data contoh, ganti dengan data Anda.",
+  "columns": [
+   {
+    "w": 8,
+    "blocks": [
+     {
+      "type": "chart",
+      "title": "Jumlah pengadaan",
+      "icon": "chart-column",
+      "unit": "Paket per bulan",
+      "categories": [
+       "Januari",
+       "Februari",
+       "Maret",
+       "April",
+       "Mei",
+       "Juni"
+      ],
+      "series": [
+       [
+        "Tahun lalu",
+        [
+         18,
+         21,
+         19,
+         24,
+         22,
+         25
+        ]
+       ],
+       [
+        "Tahun ini",
+        [
+         22,
+         26,
+         27,
+         31,
+         33,
+         38
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "w": 4,
+    "blocks": [
+     {
+      "type": "kpis",
+      "h": 2,
+      "items": [
+       {
+        "icon": "package-check",
+        "value": "177",
+        "label": "Paket selesai tahun ini"
+       },
+       {
+        "icon": "trending-up",
+        "value": "+37%",
+        "label": "Dibanding 129 paket tahun lalu"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "title": "Catatan",
+      "icon": "info",
+      "h": 1.1,
+      "text": "Angka dihitung dari Januari sampai Juni."
+     }
+    ]
+   }
+  ]
+ }
+}

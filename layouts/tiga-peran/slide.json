@@ -1,0 +1,56 @@
+{
+ "group": "2 ringkasan",
+ "about": "Panel utama di kiri, tiga peran bergambar di kanan",
+ "use": "Menjelaskan 2-3 pihak, produk, atau bagian beserta tugasnya",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Tiga Pihak,",
+   "Satu Sistem"
+  ],
+  "columns": [
+   {
+    "w": 3.7,
+    "blocks": [
+     {
+      "type": "lead",
+      "icon": "monitor-check",
+      "label": "Modul",
+      "sz": 28,
+      "text": "Nama Aplikasi",
+      "sub": "Data vendor\nPengadaan elektronik\nPemantauan tagihan\nPengelolaan anggaran"
+     }
+    ]
+   },
+   {
+    "w": 8.3,
+    "blocks": [
+     {
+      "type": "tiles",
+      "size": "large",
+      "items": [
+       {
+        "icon": "briefcase",
+        "title": "Tim pengadaan",
+        "text": "Menyiapkan dokumen, mengundang vendor, mengevaluasi penawaran, dan menetapkan pemenang",
+        "image": "illustrations/diskusi-dokumen.png"
+       },
+       {
+        "icon": "user-check",
+        "title": "User",
+        "text": "Mengajukan permintaan, menyetujui dokumen, dan menilai sisi teknis",
+        "image": "illustrations/menyetujui.png"
+       },
+       {
+        "icon": "truck",
+        "title": "Vendor",
+        "text": "Mendaftar, mengirim penawaran, dan memantau status tagihan",
+        "image": "illustrations/pemasok-dan-gudang.png"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "group": "6 rincian",
+ "about": "Dua daftar berdampingan dan satu hasil yang dituju",
+ "use": "Menjelaskan apa yang perlu disiapkan dan hasilnya",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Persiapan Workshop",
+   "Pemetaan Kebutuhan"
+  ],
+  "subtitle": "Beberapa hal ini disiapkan bersama sebelum workshop.",
+  "columns": [
+   {
+    "w": 4.8,
+    "blocks": [
+     {
+      "type": "tiles",
+      "title": "Dokumen dari perusahaan",
+      "icon": "folder-open",
+      "items": [
+       {
+        "icon": "book-open",
+        "title": "SOP pengadaan",
+        "text": "dan kebijakan terkait"
+       },
+       {
+        "icon": "badge-check",
+        "title": "Daftar persetujuan",
+        "text": "per nilai pengadaan"
+       },
+       {
+        "icon": "file-check",
+        "title": "Syarat vendor",
+        "text": "untuk pendaftaran"
+       },
+       {
+        "icon": "files",
+        "title": "Contoh dokumen",
+        "text": "syarat kerja, kontrak"
+       },
+       {
+        "icon": "database",
+        "title": "Data vendor",
+        "text": "format dan jumlahnya"
+       },
+       {
+        "icon": "clipboard-list",
+        "title": "Format laporan",
+        "text": "rutin dan audit"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 4.2,
+    "blocks": [
+     {
+      "type": "tiles",
+      "title": "Hal teknis yang disepakati",
+      "icon": "settings",
+      "items": [
+       {
+        "icon": "plug",
+        "title": "Integrasi",
+        "text": "Sistem keuangan yang dipakai"
+       },
+       {
+        "icon": "users",
+        "title": "Pengguna",
+        "text": "Jumlah dan peran pengguna"
+       },
+       {
+        "icon": "lock",
+        "title": "Keamanan",
+        "text": "Lokasi dan perlindungan data"
+       },
+       {
+        "icon": "graduation-cap",
+        "title": "Pelatihan",
+        "text": "Jadwal dan caranya"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 3,
+    "blocks": [
+     {
+      "type": "lead",
+      "icon": "clipboard-check",
+      "label": "Hasil workshop",
+      "sz": 20,
+      "text": "Daftar kebutuhan yang disepakati bersama",
+      "sub": "Menjadi dasar penawaran detail"
+     }
+    ]
+   }
+  ]
+ }
+}

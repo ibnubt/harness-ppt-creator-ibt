@@ -1,0 +1,70 @@
+{
+ "group": "3 fitur",
+ "about": "Screenshot lebar di kiri, daftar singkat dan catatan di kanan",
+ "use": "Menunjukkan satu layar lebar, mis. dashboard atau halaman rincian",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Vendor Memantau Status",
+   "dan Rincian Tagihan"
+  ],
+  "columns": [
+   {
+    "w": 7.2,
+    "blocks": [
+     {
+      "type": "picture",
+      "title": "Detail tagihan",
+      "icon": "monitor",
+      "image": "mockups/detail-tagihan.png"
+     }
+    ]
+   },
+   {
+    "w": 4.8,
+    "blocks": [
+     {
+      "type": "tiles",
+      "title": "Yang bisa dicek",
+      "icon": "receipt",
+      "h": 2.75,
+      "items": [
+       {
+        "icon": "files",
+        "title": "Semua tagihan",
+        "text": "sudah atau belum dibayar"
+       },
+       {
+        "icon": "calendar-check",
+        "title": "Tagihan terbayar",
+        "text": "per tanggal bayar"
+       },
+       {
+        "icon": "calculator",
+        "title": "Rincian",
+        "text": "nilai dasar, pajak, denda"
+       },
+       {
+        "icon": "history",
+        "title": "Status",
+        "text": "tanggal setiap tahap"
+       },
+       {
+        "icon": "clipboard-list",
+        "title": "Pesanan",
+        "text": "status pesanan kerja"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "title": "Catatan",
+      "icon": "info",
+      "h": 1.2,
+      "text": "Sumber data tagihan dibahas saat pemetaan kebutuhan."
+     }
+    ]
+   }
+  ]
+ }
+}

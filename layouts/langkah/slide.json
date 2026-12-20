@@ -1,0 +1,52 @@
+{
+ "group": "5 alur dan rencana",
+ "about": "Tiga langkah bernomor dengan ilustrasi",
+ "use": "Menjelaskan langkah berikutnya atau cara kerja",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Tiga Langkah Menuju",
+   "Penawaran Detail"
+  ],
+  "takeaway": {
+   "art": "illustrations/papan-target.png",
+   "text": "Ruang lingkup, biaya, dan jadwal disusun **setelah langkah kedua**."
+  },
+  "columns": [
+   {
+    "blocks": [
+     {
+      "type": "phases",
+      "lastHl": true,
+      "items": [
+       {
+        "title": "Pemetaan kebutuhan",
+        "image": "illustrations/workshop.png",
+        "points": [
+         "Workshop dengan tim pengadaan, user, keuangan, dan TI",
+         "Memetakan SOP dan persetujuan"
+        ]
+       },
+       {
+        "title": "Pencocokan",
+        "image": "illustrations/mencocokkan-daftar.png",
+        "points": [
+         "SOP perusahaan dibandingkan dengan aplikasi saat ini",
+         "Status tiap kebutuhan: sesuai, diatur, atau dikembangkan"
+        ]
+       },
+       {
+        "title": "Penawaran detail",
+        "image": "illustrations/serah-dokumen.png",
+        "points": [
+         "Alur yang sudah disesuaikan dengan SOP",
+         "Ruang lingkup, biaya, dan jadwal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "about": "Langit fajar keemasan",
+  "status": "pilihan",
+  "colors": {
+    "accent": "C47F00",
+    "accent2": "F2B53A",
+    "tint": "FDF3E0"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

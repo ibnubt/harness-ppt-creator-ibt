@@ -1,0 +1,12 @@
+Create ONE image: a sheet of {count} separate illustrations in {rows} rows ({shape}).
+Each illustration sits alone, centred in its own equal-sized cell, with wide empty space around it, so that no two illustrations touch or overlap and every illustration is complete, nothing cut off.
+No grid lines, no frames, no shadows on a floor, no numbers, no captions, no titles.
+Background: fully transparent PNG. If transparency is not possible, plain pure white (#FFFFFF).
+
+Style, identical for every illustration on the sheet:
+{style}
+
+The illustrations, row by row, left to right (the numbers are only for this list; do not draw them):
+{list}
+
+Draw no words inside the illustrations unless the list above asks for a specific word.

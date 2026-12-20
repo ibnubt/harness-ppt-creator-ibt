@@ -1,0 +1,23 @@
+{
+ "group": "7 penutup",
+ "about": "Ucapan terima kasih, logo, dan kontak",
+ "use": "Slide terakhir",
+ "slide": {
+  "page": "closing",
+  "title": "Terima Kasih",
+  "contacts": [
+   [
+    "globe",
+    "perusahaan.co.id"
+   ],
+   [
+    "mail",
+    "nama@perusahaan.co.id"
+   ],
+   [
+    "phone",
+    "0800 0000 0000"
+   ]
+  ]
+ }
+}

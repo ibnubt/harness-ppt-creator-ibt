@@ -1,0 +1,17 @@
+{
+ "group": "1 pembuka",
+ "order": 1,
+ "about": "Judul besar di kiri, ilustrasi di kanan",
+ "use": "Slide pertama",
+ "slide": {
+  "page": "cover",
+  "kicker": "Perkenalan solusi",
+  "title": [
+   "Nama Aplikasi",
+   "Satu Sistem Pengadaan"
+  ],
+  "subtitle": "Seluruh proses pengadaan, dari permintaan sampai pembayaran",
+  "meta": "Kota, Bulan Tahun",
+  "art": "illustrations/tim-dan-sistem.png"
+ }
+}

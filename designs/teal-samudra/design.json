@@ -1,0 +1,12 @@
+{
+  "about": "Laut teal dengan crane pelabuhan samar",
+  "status": "pilihan",
+  "colors": {
+    "accent": "0B8F9C",
+    "accent2": "4CC9D1",
+    "tint": "E2F5F6"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

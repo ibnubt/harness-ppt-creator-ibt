@@ -1,0 +1,86 @@
+{
+ "group": "3 fitur",
+ "about": "Screenshot dan catatan di kiri, tabel rincian di kanan",
+ "use": "Menjelaskan isi layar yang punya banyak rincian",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Pendaftaran Vendor:",
+   "8 Kelompok Dokumen"
+  ],
+  "subtitle": "Pendaftaran awal hanya butuh lima data perusahaan.",
+  "columns": [
+   {
+    "w": 6.4,
+    "blocks": [
+     {
+      "type": "picture",
+      "title": "Halaman kelengkapan dokumen",
+      "icon": "monitor",
+      "h": 2.8,
+      "image": "mockups/daftar-dokumen.png"
+     },
+     {
+      "type": "text",
+      "title": "Catatan",
+      "icon": "info",
+      "h": 1.3,
+      "text": "Daftar dokumen disesuaikan dengan syarat vendor di perusahaan Anda."
+     }
+    ]
+   },
+   {
+    "w": 5.6,
+    "blocks": [
+     {
+      "type": "table",
+      "title": "Data dan dokumen",
+      "icon": "folder-open",
+      "widths": [
+       1.7,
+       3.2
+      ],
+      "columns": [
+       "Kelompok",
+       "Isi"
+      ],
+      "rows": [
+       [
+        "Administrasi",
+        "Data perusahaan, produk, rekening"
+       ],
+       [
+        "Pernyataan",
+        "Pakta integritas, keabsahan dokumen"
+       ],
+       [
+        "Izin usaha",
+        "Izin usaha, NIB"
+       ],
+       [
+        "Akta",
+        "Pendirian, perubahan, pengesahan"
+       ],
+       [
+        "Pengurus",
+        "Data pengurus perusahaan"
+       ],
+       [
+        "Profil",
+        "Profil, foto, logo perusahaan"
+       ],
+       [
+        "Keuangan",
+        "Laporan pajak, laporan keuangan"
+       ],
+       [
+        "Keahlian",
+        "Pengalaman, sertifikasi"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

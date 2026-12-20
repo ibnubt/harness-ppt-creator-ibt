@@ -1,0 +1,18 @@
+{
+ "group": "1 pembuka",
+ "order": 2,
+ "about": "Ilustrasi di tengah, nama bagian, dan daftar isinya",
+ "use": "Membuka bagian baru, untuk deck di atas 10 slide",
+ "slide": {
+  "page": "divider",
+  "kicker": "Bagian 01",
+  "title": "Kebutuhan",
+  "subtitle": "Kenapa proses pengadaan perlu digital",
+  "items": [
+   "Kondisi sekarang",
+   "Perubahan proses",
+   "Manfaat"
+  ],
+  "art": "illustrations/menyederhanakan-alur.png"
+ }
+}

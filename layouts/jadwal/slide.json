@@ -1,0 +1,68 @@
+{
+ "group": "5 alur dan rencana",
+ "about": "Baris pekerjaan terhadap bulan atau minggu",
+ "use": "Rencana kerja atau jadwal implementasi",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Jadwal Implementasi",
+   "dalam Enam Bulan"
+  ],
+  "subtitle": "Contoh isi. Jadwal sebenarnya disusun setelah ruang lingkup disepakati.",
+  "columns": [
+   {
+    "blocks": [
+     {
+      "type": "schedule",
+      "periods": [
+       "Bulan 1",
+       "Bulan 2",
+       "Bulan 3",
+       "Bulan 4",
+       "Bulan 5",
+       "Bulan 6"
+      ],
+      "rows": [
+       {
+        "label": "Pemetaan kebutuhan",
+        "from": 1,
+        "to": 1,
+        "text": "Workshop"
+       },
+       {
+        "label": "Rancangan",
+        "from": 2,
+        "to": 2,
+        "text": "Alur dan layar"
+       },
+       {
+        "label": "Pengembangan",
+        "from": 2,
+        "to": 4,
+        "text": "Penyesuaian aplikasi"
+       },
+       {
+        "label": "Uji coba",
+        "from": 4,
+        "to": 5,
+        "text": "Bersama pengguna"
+       },
+       {
+        "label": "Pelatihan",
+        "from": 5,
+        "to": 5,
+        "text": "Per peran"
+       },
+       {
+        "label": "Mulai dipakai",
+        "from": 6,
+        "to": 6,
+        "text": "Pendampingan"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

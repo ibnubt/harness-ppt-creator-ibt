@@ -1,0 +1,87 @@
+{
+ "group": "4 perbandingan",
+ "about": "Satu tabel selebar slide, dengan pesan di bawahnya",
+ "use": "Membandingkan 3-5 pilihan pada banyak kriteria",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Empat Metode Pengadaan",
+   "dari Persiapan hingga Pemenang"
+  ],
+  "takeaway": {
+   "lead": "Catatan",
+   "art": "illustrations/ban-berjalan.png",
+   "text": "Untuk perusahaan Anda, alur **disesuaikan dengan SOP pengadaan**."
+  },
+  "columns": [
+   {
+    "blocks": [
+     {
+      "type": "table",
+      "widths": [
+       2.1,
+       2.2,
+       2.3,
+       2.6,
+       2.6
+      ],
+      "highlight": [
+       4
+      ],
+      "columns": [
+       "Tahap",
+       "Pembelian langsung",
+       "Penunjukan langsung",
+       "Tender terbatas",
+       "Tender terbuka"
+      ],
+      "rows": [
+       [
+        "Persiapan",
+        "Harga referensi",
+        "Syarat kerja, harga referensi",
+        "Syarat kerja, harga referensi",
+        "Syarat kerja, harga referensi"
+       ],
+       [
+        "Calon vendor",
+        "Daftar vendor",
+        "Kualifikasi",
+        "Daftar pendek",
+        "Kualifikasi, pengumuman"
+       ],
+       [
+        "Penjelasan",
+        "Diskusi",
+        "Rapat penjelasan",
+        "Rapat penjelasan",
+        "Rapat penjelasan"
+       ],
+       [
+        "Penawaran",
+        "Satu dokumen",
+        "Satu dokumen",
+        "Dua sampul",
+        "Dua sampul"
+       ],
+       [
+        "Evaluasi",
+        "Teknis, harga",
+        "Teknis, harga",
+        "Administrasi, teknis, harga",
+        "Administrasi, teknis, harga"
+       ],
+       [
+        "Masa sanggah",
+        "—",
+        "—",
+        "Ya",
+        "Ya"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

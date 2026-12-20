@@ -1,0 +1,12 @@
+{
+  "about": "Langit biru dengan awan putih dan siluet kota",
+  "status": "pilihan",
+  "colors": {
+    "accent": "1C97D6",
+    "accent2": "6CCBF2",
+    "tint": "E6F5FC"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

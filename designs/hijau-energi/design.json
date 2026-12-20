@@ -1,0 +1,12 @@
+{
+  "about": "Hijau segar dengan daun dan kincir angin samar",
+  "status": "pilihan",
+  "colors": {
+    "accent": "12936B",
+    "accent2": "5CCB9B",
+    "tint": "E5F6EE"
+  },
+  "icons": "duotone",
+  "footer": "soft",
+  "background": "bg.jpg"
+}

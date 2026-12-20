@@ -1,0 +1,96 @@
+{
+ "group": "6 rincian",
+ "about": "Gambar dan pesan utama di kiri, 8-10 poin dua kolom di kanan",
+ "use": "Daftar hal yang perlu dipelajari, disepakati, atau diperiksa",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Alur Disesuaikan",
+   "dengan SOP Perusahaan"
+  ],
+  "columns": [
+   {
+    "w": 4.3,
+    "blocks": [
+     {
+      "type": "picture",
+      "h": 1.7,
+      "image": "illustrations/puzzle-bersama.png"
+     },
+     {
+      "type": "lead",
+      "h": 2.2,
+      "sz": 17,
+      "icon": "building-2",
+      "label": "Prinsip",
+      "text": "Setiap perusahaan punya kebijakan sendiri",
+      "sub": "Dipelajari bersama sebelum pengaturan"
+     }
+    ]
+   },
+   {
+    "w": 7.7,
+    "blocks": [
+     {
+      "type": "tiles",
+      "title": "Yang dipelajari dari SOP",
+      "icon": "list-checks",
+      "cols": 2,
+      "items": [
+       {
+        "icon": "layers",
+        "title": "Metode",
+        "text": "Batas nilai setiap metode"
+       },
+       {
+        "icon": "list-filter",
+        "title": "Kualifikasi",
+        "text": "Sebelum atau sesudah penawaran"
+       },
+       {
+        "icon": "badge-check",
+        "title": "Persetujuan",
+        "text": "Siapa menyetujui apa"
+       },
+       {
+        "icon": "mail",
+        "title": "Penawaran",
+        "text": "Satu atau dua sampul"
+       },
+       {
+        "icon": "users",
+        "title": "Pelaksana",
+        "text": "Panitia atau pejabat"
+       },
+       {
+        "icon": "scale",
+        "title": "Evaluasi",
+        "text": "Cara menilai penawaran"
+       },
+       {
+        "icon": "file-check",
+        "title": "Dokumen vendor",
+        "text": "Syarat dan masa berlaku"
+       },
+       {
+        "icon": "signature",
+        "title": "Kontrak",
+        "text": "Jenis dan perubahannya"
+       },
+       {
+        "icon": "plug",
+        "title": "Integrasi",
+        "text": "Anggaran dan pembayaran"
+       },
+       {
+        "icon": "clipboard-list",
+        "title": "Laporan",
+        "text": "Laporan rutin dan audit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

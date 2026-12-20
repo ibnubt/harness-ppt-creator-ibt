@@ -1,0 +1,96 @@
+{
+ "group": "4 perbandingan",
+ "about": "Gambar dan manfaat di kiri, tabel sebelum dan sesudah di kanan",
+ "use": "Menunjukkan perubahan sebelum dan sesudah memakai solusi",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Pengadaan Digital:",
+   "Tercatat dan Mudah Dipantau"
+  ],
+  "subtitle": "Alur di setiap tahap dibuat sesuai kebutuhan perusahaan.",
+  "columns": [
+   {
+    "w": 4,
+    "blocks": [
+     {
+      "type": "picture",
+      "h": 1,
+      "image": "illustrations/kertas-ke-digital.png"
+     },
+     {
+      "type": "tiles",
+      "h": 1.5,
+      "items": [
+       {
+        "icon": "zap",
+        "title": "Efisien",
+        "text": "Waktu dan biaya administrasi berkurang"
+       },
+       {
+        "icon": "eye",
+        "title": "Transparan",
+        "text": "Semua proses tercatat jelas"
+       },
+       {
+        "icon": "activity",
+        "title": "Langsung",
+        "text": "Informasi tersedia saat dibutuhkan"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "w": 8,
+    "blocks": [
+     {
+      "type": "table",
+      "title": "Tanpa sistem dan dengan aplikasi",
+      "icon": "arrow-left-right",
+      "widths": [
+       1.5,
+       2.1,
+       3.2
+      ],
+      "highlight": [
+       2
+      ],
+      "columns": [
+       "Tahap",
+       "Tanpa sistem",
+       "Dengan aplikasi"
+      ],
+      "rows": [
+       [
+        "Penawaran",
+        "Dikirim lewat email",
+        "Vendor mengunggah dokumen ke aplikasi"
+       ],
+       [
+        "Negosiasi",
+        "Rapat online, hasil tidak tercatat",
+        "Hasil negosiasi tercatat di aplikasi"
+       ],
+       [
+        "Persetujuan",
+        "Berkas berpindah dari meja ke meja",
+        "Persetujuan di setiap tahap, lengkap dengan tanggalnya"
+       ],
+       [
+        "Data vendor",
+        "Tersebar di file Excel",
+        "Satu database dengan 8 kelompok dokumen"
+       ],
+       [
+        "Status tagihan",
+        "Vendor menanyakan langsung",
+        "Vendor mengecek sendiri secara online"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

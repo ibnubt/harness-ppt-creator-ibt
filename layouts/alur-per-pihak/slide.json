@@ -1,0 +1,79 @@
+{
+ "group": "5 alur dan rencana",
+ "about": "Swimlane: tahap dari kiri ke kanan, satu baris per pihak",
+ "use": "Menjelaskan siapa mengerjakan apa di setiap tahap",
+ "slide": {
+  "page": "content",
+  "title": [
+   "Satu Alur, dari Permintaan",
+   "sampai Tagihan"
+  ],
+  "subtitle": "Tahap dan pihak yang terlibat disesuaikan dengan SOP perusahaan.",
+  "columns": [
+   {
+    "blocks": [
+     {
+      "type": "lanes",
+      "stages": [
+       "Permintaan",
+       "Persiapan",
+       "Pemilihan vendor",
+       "Penetapan pemenang",
+       "Pekerjaan dan tagihan"
+      ],
+      "lanes": [
+       {
+        "label": "User",
+        "icon": "user-check",
+        "cells": [
+         "Mengajukan permintaan",
+         "Menyetujui dokumen",
+         "Menilai sisi teknis",
+         "Menerima pengumuman",
+         null
+        ]
+       },
+       {
+        "label": "Tim pengadaan",
+        "icon": "briefcase",
+        "cells": [
+         null,
+         "Syarat kerja dan harga referensi",
+         "Undangan, evaluasi, negosiasi",
+         "Mengumumkan pemenang",
+         null
+        ]
+       },
+       {
+        "label": "Vendor",
+        "icon": "truck",
+        "cells": [
+         {
+          "t": "Mendaftar dan memperbarui data perusahaan",
+          "span": 2
+         },
+         "Penawaran dan negosiasi",
+         "Menerima penunjukan",
+         "Memantau status tagihan"
+        ]
+       },
+       {
+        "label": "Aplikasi",
+        "icon": "monitor-check",
+        "system": true,
+        "cells": [
+         "Anggaran",
+         {
+          "t": "Pengadaan elektronik",
+          "span": 3
+         },
+         "Tagihan"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
