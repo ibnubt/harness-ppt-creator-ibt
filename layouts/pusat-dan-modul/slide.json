@@ -1,0 +1,22 @@
+{
+ "group": "3 fitur",
+ "order": 1,
+ "about": "Satu platform di tengah, enam modul di kiri dan kanan, dihubungkan garis",
+ "use": "Modul atau layanan dalam satu platform, pihak yang terhubung ke satu sistem",
+ "slide": {
+  "page": "content",
+  "title": ["Enam Modul", "dalam Satu Platform"],
+  "subtitle": "Semua modul memakai data dan akun pengguna yang sama.",
+  "message": "Semua modul berada dalam satu platform dan berbagi data yang sama.",
+  "blocks": [
+   { "type": "hub", "center": { "icon": "layers", "label": "Nama Platform", "sub": "satu login, satu data" }, "items": [
+    { "icon": "video", "title": "Video dan foto", "text": "Rekam, unggah, dan putar ulang" },
+    { "icon": "map-pin", "title": "Peta lokasi", "text": "Posisi petugas dan perangkat" },
+    { "icon": "file-check", "title": "Bukti digital", "text": "Tersimpan utuh dan bisa diaudit" },
+    { "icon": "cpu", "title": "Analitik", "text": "Deteksi otomatis pada rekaman" },
+    { "icon": "layout-dashboard", "title": "Dashboard", "text": "Ringkasan per unit kerja" },
+    { "icon": "shield-check", "title": "Keamanan", "text": "Hak akses per peran" }
+   ] }
+  ]
+ }
+}

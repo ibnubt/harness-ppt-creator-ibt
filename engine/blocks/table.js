@@ -5,6 +5,17 @@ module.exports = {
     columns: '[judul kolom]', rows: '[[sel]]', widths: '[lebar relatif]', highlight: 'indeks kolom yang ditonjolkan (angka, atau [angka] untuk judulnya saja)',
     center: '[indeks kolom rata tengah]', right: '[indeks kolom rata kanan]', sz: 'ukuran teks (bawaan 12)', evenRows: 'true: semua baris sama tinggi',
   },
+  // the width each column wants: its longest cell, wrapped at about 28 characters
+  prefer(kit, b) {
+    const rows = [b.columns || [], ...(b.rows || [])], n = (b.columns || []).length, sz = kit.type.table[0];
+    const col = i => Math.max(1.1, Math.min(3.4, Math.max(...rows.map(r => kit.widthOf(String(r[i] ?? '').replace(/\*\*/g, '').slice(0, 30), sz, 'b'))) + 0.2));
+    const want = [...Array(n).keys()].reduce((a, i) => a + col(i), 0) + 0.36;
+    return want > 8 ? null : want;
+  },
+  need(kit, b, w) {
+    const head = b.columns || [], rows = [head, ...(b.rows || [])], wr = b.widths || head.map(() => 1), ws = wr.reduce((a, v) => a + v, 0), z = kit.type.table[0];
+    return rows.reduce((a, r, ri) => a + Math.max(...r.map((t, i) => kit.linesOf(kit.parse(String(t ?? '')).map(q => ({ ...q, wt: !ri || !i || q.b ? 'b' : 'r' })), z, w * wr[i] / ws - 0.12) * z * 1.2 * 1.05 / 72 + 0.06)) * 1.12, 0);
+  },
   async draw(kit, s, b, x, y, w, h) {
     const { pal } = kit, min = kit.type.table[1], head = b.columns || [], rows = [head, ...(b.rows || [])];
     const wr = b.widths || head.map(() => 1), ws = wr.reduce((a, v) => a + v, 0), colW = wr.map(v => w * v / ws);

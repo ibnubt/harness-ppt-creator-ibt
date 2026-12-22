@@ -1,0 +1,19 @@
+{
+ "group": "2 ringkasan",
+ "order": 2,
+ "about": "Tiga angka besar sebagai titik fokus, dengan catatan asumsi di bawahnya",
+ "use": "Angka yang harus diingat audiens: kapasitas, target, hasil",
+ "slide": {
+  "page": "content",
+  "title": ["Tiga Angka", "yang Menentukan Ukuran Sistem"],
+  "message": "Kebutuhan kapasitas ditentukan oleh jumlah perangkat, jam rekam, dan lama simpan.",
+  "blocks": [
+   { "type": "stat", "hl": 3, "items": [
+    { "icon": "video", "value": "120 unit", "label": "Perangkat aktif", "sub": "Semua merekam pada jam kerja" },
+    { "icon": "clock", "value": "4 jam", "label": "Rekaman per hari", "sub": "Rata-rata tiap perangkat" },
+    { "icon": "hard-drive", "value": "±520 TB", "label": "Total penyimpanan", "sub": "Untuk masa simpan lima tahun" }
+   ] },
+   { "type": "text", "text": "**Asumsi:** resolusi 1080p, enam hari kerja per minggu. Angka dihitung ulang setelah pola rekam yang sebenarnya diketahui." }
+  ]
+ }
+}

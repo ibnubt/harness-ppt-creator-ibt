@@ -1,0 +1,18 @@
+{
+ "group": "5 alur dan rencana",
+ "order": 2,
+ "about": "Satu kotak di atas, tiga cabang dengan daftar pendek di bawahnya",
+ "use": "Struktur organisasi, pembagian akses, kelompok data",
+ "slide": {
+  "page": "content",
+  "title": ["Akses Mengikuti", "Struktur Organisasi"],
+  "message": "Setiap tingkat hanya melihat data miliknya, kantor pusat melihat semuanya.",
+  "blocks": [
+   { "type": "tree", "root": { "icon": "building-2", "label": "Kantor pusat", "sub": "Melihat data seluruh unit" }, "children": [
+    { "icon": "building", "label": "Unit usaha A", "sub": "Data unit A saja", "items": ["Cabang wilayah barat", "Cabang wilayah timur", "Gudang pusat"] },
+    { "icon": "building", "label": "Unit usaha B", "sub": "Data unit B saja", "items": ["Cabang utama", "Kantor proyek"] },
+    { "icon": "building", "label": "Unit usaha C", "sub": "Data unit C saja", "items": ["Cabang kota", "Cabang pelabuhan", "Lokasi lapangan"] }
+   ] }
+  ]
+ }
+}

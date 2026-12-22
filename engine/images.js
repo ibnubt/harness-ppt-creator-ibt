@@ -3,53 +3,24 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), sharp = require('sharp');
 
 const ROOT = path.join(__dirname, '..'), PROMPTS = path.join(ROOT, 'prompts');
-const DEFAULTS = { OPENAI_BASE_URL: 'https://api.openai.com/v1', OPENAI_IMAGE_MODEL: 'gpt-image-2.6-sunburst', OPENAI_IMAGE_QUALITY: 'high' };
+const { settings, call } = require('./openai');
 const PER_SHEET = 6;
 
-/** settings from the environment first, then .env in the repo root. The key is never printed. */
-function settings() {
-  const file = path.join(ROOT, '.env'), env = {};
-  if (fs.existsSync(file)) for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*(?:export\s+)?(OPENAI_\w+)\s*=\s*(.*?)\s*$/);
-    if (m) env[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2');
-  }
-  const get = k => process.env[k] || env[k] || DEFAULTS[k];
-  return { key: get('OPENAI_API_KEY'), base: get('OPENAI_BASE_URL').replace(/\/+$/, ''), model: get('OPENAI_IMAGE_MODEL'), quality: get('OPENAI_IMAGE_QUALITY') };
+/** a picture asked for inside deck.json: { gen: "what it shows", name } -> the file name it is saved under */
+const genName = k => k.name || [...String(k.gen || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, ' ').trim().split(/\s+/).filter(Boolean).slice(0, 4), crypto.createHash('sha1').update(String(k.gen)).digest('hex').slice(0, 4)].join('-');
+/** every { gen } in a deck, in slide order, without repeats */
+function gensOf(deck) {
+  const out = new Map(), walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.gen === 'string') out.set(genName(v), { name: genName(v), subject: v.gen }); else Object.values(v).forEach(walk); } };
+  walk(deck.slides || []);
+  return [...out.values()];
 }
 
-/** plain http(s) instead of fetch: a drawing can take longer than fetch is willing to wait */
-function post(url, key, body, timeout = 10 * 60e3) {
-  return new Promise((resolve, reject) => {
-    const data = JSON.stringify(body), req = require(url.startsWith('http:') ? 'http' : 'https').request(url, {
-      method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) },
-    }, res => {
-      const parts = [];
-      res.on('data', d => parts.push(d)).on('error', reject).on('end', () => { const text = Buffer.concat(parts).toString(); let json = {}; try { json = JSON.parse(text); } catch { /* not JSON */ } resolve({ status: res.statusCode, json }); });
-    });
-    req.setTimeout(timeout, () => req.destroy(new Error('tidak ada jawaban setelah 10 menit')));
-    req.on('error', reject).end(data);
-  });
-}
-function explain(status, err = {}) {
-  if (status === 401) return 'API key ditolak. Periksa OPENAI_API_KEY di .env';
-  if (status === 403) return 'akses ditolak. Model gambar OpenAI bisa meminta verifikasi organisasi: platform.openai.com/settings/organization/general';
-  if (status === 404) return 'model atau alamat API tidak ditemukan. Periksa OPENAI_IMAGE_MODEL dan OPENAI_BASE_URL';
-  if (err.code === 'insufficient_quota') return 'saldo atau kuota API habis. Periksa tagihan di platform.openai.com';
-  if (err.code === 'moderation_blocked') return 'ditolak filter konten OpenAI. Ubah uraian gambarnya';
-  return `HTTP ${status} ${String(err.message || '').slice(0, 200)}`;
-}
 async function draw(prompt, size, background) {
-  const { key, base, model, quality } = settings();
-  for (let attempt = 1; ; attempt++) {
-    let r;
-    try { r = await post(base + '/images/generations', key, { model, prompt, size, quality, background, output_format: 'png', n: 1 }); } catch (e) { throw new Error(`${new URL(base).host} tidak bisa dihubungi (${e.code || e.message})`); }
-    const b64 = r.json.data && r.json.data[0] && r.json.data[0].b64_json, err = r.json.error || {};
-    if (r.status === 200 && b64) return { png: Buffer.from(b64, 'base64'), tokens: r.json.usage && r.json.usage.output_tokens };
-    if (r.status === 200) throw new Error('jawaban API tidak berisi gambar');
-    const wait = (r.status === 429 && err.code !== 'insufficient_quota') || r.status >= 500;   // only these can succeed unchanged
-    if (!wait || attempt === 3) throw new Error(explain(r.status, err));
-    await new Promise(done => setTimeout(done, attempt * 8000));
-  }
+  const { model, quality } = settings();
+  return call('/images/generations', { model, prompt, size, quality, background, output_format: 'png', n: 1 }, j => {
+    const b64 = j.data && j.data[0] && j.data[0].b64_json;
+    return b64 ? { png: Buffer.from(b64, 'base64'), tokens: j.usage && j.usage.output_tokens } : undefined;
+  });
 }
 
 const template = (file, vars) => fs.readFileSync(path.join(PROMPTS, file), 'utf8').trim().replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
@@ -162,4 +133,4 @@ async function makeImages(spec, dir, { redo = [], promptOnly, log = console.log 
   if (failed.length) throw new Error(failed.join('\n       '));
   return made;
 }
-module.exports = { makeImages, cutSheet, rowsOf };
+module.exports = { makeImages, cutSheet, rowsOf, genName, gensOf };

@@ -1,6 +1,7 @@
 module.exports = {
   about: 'Grafik asli PowerPoint (klik kanan > Edit Data): batang atau garis',
   fields: { kind: '"bar" (bawaan) | "line"', categories: '[label]', series: '[[nama, [nilai]]], paling banyak 3', unit: 'satuan, ditulis di kiri atas', decimals: 'angka di belakang koma (bawaan 0)' },
+  prefer: () => 5.2,
   async draw(kit, s, b, x, y, w, h) {
     const { pal, pres } = kit, ser = kit.clip(b.series, 3, 'seri'), [sz] = kit.type.chart, line = b.kind === 'line';
     if (b.unit) kit.text(s, b.unit, x, y, w * 0.5, 0.24, { type: 'chart', c: pal.muted, one: true });

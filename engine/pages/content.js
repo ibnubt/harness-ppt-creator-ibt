@@ -1,22 +1,24 @@
-const { L, CW, top, topSub, bottom, barY, gapX, gapY, pad, labelRow } = require('../tokens').GRID;
+const { L, top, topSub, bottom, barY, gapX, gapY, pad, labelRow } = require('../tokens').GRID;
+const { arrange, widths, heights } = require('../layout');
 module.exports = {
-  about: 'Slide isi: judul dua baris, lalu kolom-kolom berisi blok',
+  about: 'Slide isi: judul dua baris, lalu blok-blok yang disusun menurut isinya',
   fields: {
-    title: '[baris 1, baris 2]', subtitle: 'opsional, satu kalimat',
-    columns: '[{ w: lebar relatif, blocks: [{ type, title, icon, h: tinggi relatif, ... }] }]',
+    title: '[baris 1, baris 2]; judul sudah menyebut pesannya', subtitle: 'opsional, satu kalimat',
+    message: 'satu kalimat: apa yang harus ditangkap audiens dari slide ini. Tidak tampil di slide; dipakai pemeriksaan audiens',
+    blocks: '[{ type, ... }] blok slide ini; harness yang menyusun kolom, lebar, dan tingginya dari isinya',
+    columns: '[{ w, blocks: [{ type, title, icon, h, ... }] }] kalau ingin mengatur kolom sendiri; tanpa w dan h ukurannya dihitung dari isi',
     takeaway: 'opsional: { text, lead, art }, paling banyak 2 slide per deck',
   },
   async draw(kit, c) {
-    const s = await kit.frame(c), cols = c.columns || [];
-    const y0 = c.subtitle ? topSub : top, y1 = c.takeaway ? barY - 0.16 : bottom;
-    const wsum = cols.reduce((a, k) => a + (k.w || 1), 0), wAll = CW - gapX * (cols.length - 1);
+    const s = await kit.frame(c), cols = c.columns || arrange(c.blocks || []);
+    if (c.columns && c.blocks) kit.warn('isian', 'pakai "blocks" atau "columns", jangan keduanya; "blocks" diabaikan');
+    const y0 = c.subtitle ? topSub : top, y1 = c.takeaway ? barY - 0.16 : bottom, H = y1 - y0, ws = widths(kit, cols, H);
     let x = L;
-    for (const col of cols) {
-      const blocks = col.blocks || [], w = wAll * (col.w || 1) / wsum;
-      const hsum = blocks.reduce((a, b) => a + (b.h || 1), 0), hAll = y1 - y0 - gapY * (blocks.length - 1);
+    for (const [ci, col] of cols.entries()) {
+      const blocks = col.blocks || [], w = ws[ci], hs = heights(kit, blocks, w, H);
       let y = y0;
-      for (const b of blocks) {
-        const h = hAll * (b.h || 1) / hsum, block = kit.blockOf(b);
+      for (const [bi, b] of blocks.entries()) {
+        const h = hs[bi], block = kit.blockOf(b);
         if (block) {
           if (block.bare && block.bare(b)) await kit.within({ x, y, w, h }, () => block.draw(kit, s, b, x, y, w, h));   // draws its own card
           else {

@@ -2,6 +2,26 @@
 
 Gambar dibuat oleh model gambar OpenAI. Perlu `OPENAI_API_KEY` di file `.env`, dan setiap gambar memakai saldo API Anda.
 
+## Cara utama: tulis langsung di deck.json
+
+Setiap gambar dibuat untuk isi slidenya. Tulis permintaannya di isian gambar mana pun (`art`, `image`, `art` pada takeaway):
+
+```json
+{ "page": "divider", "title": "Solusi", "art": { "gen": "an operator at a desk in front of a video wall with camera views and a map" } }
+```
+
+- Sebutkan 2 sampai 4 benda nyata yang menggambarkan isi slide itu, dalam bahasa Inggris.
+- Tambahkan `"name": "ruang-kendali"` kalau ingin nama file sendiri. Tanpa `name`, nama dibuat dari kata-katanya.
+- `node bin/deck.js build <folder>` (tanpa `--fast`) menggambar semua permintaan yang belum ada, paling banyak 6 per lembar dengan satu gaya, lalu memasangnya. `node bin/deck.js image <folder>` melakukan bagian gambarnya saja. Hasilnya `images/<name>.png`.
+- Gaya diatur dengan `"imageStyle"` di bagian atas deck.json (bawaan `isometrik`).
+- Selama gambar belum dibuat, slide menampilkan kotak putus-putus bertuliskan "Gambar belum dibuat" dan uraiannya, dan STATUS di akhir build menyebutkan gambar mana yang belum ada.
+
+Gambar di `layouts/_gambar/` hanya untuk contoh layout dan tidak tampil di deck klien. Gambar sendiri, misalnya tangkapan layar, disimpan di folder deck lalu ditulis namanya: `"image": "layar/form.png"`.
+
+## Cara lain: images.json
+
+Untuk gambar latar, atau kalau daftar gambar ingin ditulis terpisah.
+
 ## 1. Tulis images.json
 
 Simpan di folder deck, misalnya `decks/perkenalan/images.json`:
@@ -39,7 +59,6 @@ Gambar yang sudah ada tidak dibuat lagi. Untuk mengulang yang kurang bagus:
 node bin/deck.js image perkenalan --redo gudang
 ```
 
-Ilustrasi yang bisa dipakai deck lain, pindahkan ke `assets/illustrations/`.
 
 ## Tanpa API key
 

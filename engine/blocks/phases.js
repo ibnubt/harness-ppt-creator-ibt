@@ -5,6 +5,7 @@ module.exports = {
     const { pal, pres } = kit, it = b.items || [], n = it.length, cw = w / n, d = 0.36, ih = it.some(e => e.image) ? (b.imgH || 1.25) : 0;
     for (let i = 0; i < n; i++) if (it[i].image) await kit.fitPic(s, it[i].image, x + i * cw, y, Math.min(1.4, cw - 0.3), ih, 'bottom');
     if (ih) { y += ih + 0.14; h -= ih + 0.14; }
+    else { const need = d + 0.6 + Math.max(1, ...it.map(e => (e.points || []).length)) * 0.5; if (h > need + 0.2) { y += (h - need) / 2; h = need; } }   // centred when there is room
     kit.hline(s, x + d / 2, y + d / 2, w - cw + 0.01, pal.accent2, 1.5);
     it.forEach((e, i) => {
       const xx = x + i * cw, pts = e.points || [], py = y + d + 0.6, ph = Math.min(0.5, (h - d - 0.6) / Math.max(1, pts.length));

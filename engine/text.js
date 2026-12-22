@@ -46,7 +46,7 @@ module.exports = kit => {
   /** Put text in a box. The size comes from a TYPE name (q.type); it shrinks to the smallest size of that type and
    *  is reported when it still does not fit. Returns the height used.
    *  q: type, sz (overrides the size), wt ('r'|'sb'|'b'), c, hl (highlight colour), al, va, ls, cs, one (one line),
-   *     max (lines), tr (transparency), small (allowed under MIN_BODY), ov (no overlap check) */
+   *     max (lines), tr (transparency), small (allowed under MIN_BODY), ov (no overlap check), quiet (never reported) */
   function text(s, content, x, y, w, h, q = {}) {
     if (content === undefined || content === null || content === '') return 0;
     const { pal } = kit;
@@ -56,7 +56,7 @@ module.exports = kit => {
     const fits = (z, f = 1) => { const n = linesOf(runs, z, q.one ? w * f : w); return (q.one ? n === 1 : true) && (!q.max || n <= q.max) && n * lineH(z, ls) <= h + 0.02; };
     while (sz > min && !fits(sz, 0.97)) sz -= 0.5;   // keep 3% spare: PowerPoint sets a line slightly wider than measured
     const plain = runs.map(r => r.t).join('');
-    if (!fits(sz)) kit.warn('muat', `"${plain.slice(0, 60)}" terlalu panjang untuk kotaknya (${w.toFixed(1)}×${h.toFixed(2)} in, ${sz} pt): singkat kalimatnya`);
+    if (q.quiet) { /* a placeholder: shown, never reported */ } else if (!fits(sz)) kit.warn('muat', `"${plain.slice(0, 60)}" terlalu panjang untuk kotaknya (${w.toFixed(1)}×${h.toFixed(2)} in, ${sz} pt): singkat kalimatnya`);
     else if (sz < MIN_BODY && !q.small && q.type !== 'label') kit.warn('kecil', `"${plain.slice(0, 60)}" turun ke ${sz} pt (batas ${MIN_BODY} pt): singkat kalimatnya`);
 
     const n = linesOf(runs, sz, w), eh = n * lineH(sz, ls);
@@ -64,7 +64,7 @@ module.exports = kit => {
     const ex = q.al === 'center' ? x + (w - ew) / 2 : q.al === 'right' ? x + w - ew : x;
     const ey = q.va === 'middle' ? y + (h - eh) / 2 : q.va === 'bottom' ? y + h - eh : y;
     kit.placed({ t: plain.slice(0, 40), x: ex, y: ey, w: ew, h: eh, free: !!q.ov });
-    kit.texts.push(plain);
+    if (!q.quiet) kit.texts.push(plain);
 
     s.addText(runs.map(r => ({
       text: r.t,

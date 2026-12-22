@@ -3,12 +3,25 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const sharp = require('sharp'), React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server'), LU = require('react-icons/lu');
 const { GRID } = require('./tokens');
+const { genName } = require('./images');
 
 // duotone: closed shapes get a light fill under the navy outline. Shapes that bring their own fill
 // (the small dots in key-round, tag, vault and others) keep it: a second fill attribute breaks the SVG.
 const duo = (svg, color) => svg
   .replace(/<(rect|circle|ellipse|polygon)\b([^>]*)>/g, (m, tag, a) => (/\sfill=/.test(a) ? m : `<${tag} fill="#${color}" fill-opacity="0.55"${a}>`))
   .replace(/<path\b([^>]*)>/g, (m, a) => (/\sfill=/.test(a) || !/\sd="[^"]*[zZ]"/.test(a) ? m : `<path fill="#${color}" fill-opacity="0.55"${a}>`));
+
+/** width / height of a PNG or JPEG file, read from its header (layout runs before any drawing) */
+function aspectOf(file) {
+  const b = fs.readFileSync(file);
+  if (b.readUInt32BE(0) === 0x89504e47) return b.readUInt32BE(16) / b.readUInt32BE(20);
+  for (let i = 2; i < b.length - 9;) {
+    const m = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return b.readUInt16BE(i + 7) / b.readUInt16BE(i + 5);
+    i += 2 + len;
+  }
+  return 4 / 3;
+}
 
 const luName = n => (/^Lu[A-Z]/.test(n) ? n : 'Lu' + String(n).split(/[-_\s]+/).map(p => p[0].toUpperCase() + p.slice(1)).join(''));
 
@@ -62,20 +75,36 @@ module.exports = kit => {
   const accentBar = (s, x, y, w, h = 0.05) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: pal.accent }, line: { type: 'none' } });
 
   /* pictures */
-  /** a picture path: looked up in the deck folder first, then in the shared assets/ folder */
+  /** a picture: { gen } drawn for this deck (images/), or a file in the deck folder. The layout samples also see
+   *  layouts/_gambar; a client deck does not, so a sample picture never ends up in a deck by accident. */
   const findPic = k => {
     if (!k) return null;
-    for (const base of [kit.dir, kit.assets]) { const f = path.resolve(base, k); if (fs.existsSync(f) && fs.statSync(f).isFile()) return f; }
-    kit.missing.add(k);
+    if (typeof k === 'object') {
+      const f = path.join(kit.dir, 'images', genName(k) + '.png');
+      if (fs.existsSync(f)) return f;
+      kit.ungen.set(genName(k), String(k.gen || ''));
+      return null;
+    }
+    for (const base of [kit.dir, kit.samples].filter(Boolean)) {
+      const f = path.resolve(base, k);
+      if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+    }
+    if (!kit.samples && fs.existsSync(path.resolve(kit.samplePics, k))) kit.generic.add(k);
+    else kit.missing.add(k);
     return null;
   };
+  const picName = k => (k && typeof k === 'object' ? genName(k) : path.basename(String(k)));
+  /** where a picture is still missing: a dashed box that says what goes there */
   function placeholder(s, k, x, y, w, h) {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: pal.tint }, line: { color: pal.accent2, width: 1, dashType: 'dash' } });
-    kit.text(s, `gambar: ${k}`, x, y + h / 2 - 0.15, w, 0.3, { sz: 11, c: pal.accent, al: 'center', ov: true });
+    const gen = k && typeof k === 'object', sample = !gen && kit.generic.has(k), sub = gen ? String(k.gen || '') : sample ? 'gambar contoh layout, tidak dipakai di deck klien' : String(k);
+    const head = gen ? 'Gambar belum dibuat' : sample ? 'Ganti dengan { "gen": ... }' : 'Gambar tidak ditemukan', big = h > 0.9 && w > 1.6;
+    kit.text(s, head, x + 0.1, y + h / 2 - (big ? 0.34 : 0.13), w - 0.2, 0.26, { sz: 11, wt: 'b', c: pal.accent, al: 'center', one: true, ov: true, small: true, quiet: true });
+    if (big) kit.text(s, sub, x + 0.15, y + h / 2 - 0.06, w - 0.3, Math.min(0.9, h / 2), { sz: 9, c: pal.muted, al: 'center', max: 4, ov: true, small: true, quiet: true });
   }
   /** a whole picture inside a box, never cropped. align: 'center' | 'bottom' */
   async function fitPic(s, k, x, y, w, h, align = 'center') {
-    if (w <= 0.05 || h <= 0.05) return kit.warn('muat', `tidak ada ruang untuk gambar ${path.basename(String(k))}: beri bloknya "h" lebih besar`);
+    if (w <= 0.05 || h <= 0.05) return kit.warn('muat', `tidak ada ruang untuk gambar ${picName(k)}: beri bloknya "h" lebih besar`);
     const f = findPic(k);
     if (!f) return placeholder(s, k, x, y, w, h);
     const m = await sharp(f).metadata(), r = m.width / m.height;
@@ -110,7 +139,10 @@ module.exports = kit => {
     s.addImage({ path: out, x, y, w, h });
   }
 
-  return { svgPng, icon, disc, gradient, glow, card, panel, hline, vline, accentBar, findPic, fitPic, photo, placeholder };
+  /** width / height of a picture; a picture not drawn yet counts as the usual cut-out shape */
+  const aspect = k => { const f = findPic(k); return f ? aspectOf(f) : 1.25; };
+  return { aspect, svgPng, icon, disc, gradient, glow, card, panel, hline, vline, accentBar, findPic, fitPic, photo, placeholder };
 };
 module.exports.duo = duo;
+module.exports.aspectOf = aspectOf;
 module.exports.luName = luName;

@@ -41,6 +41,9 @@ const TYPE = {
   laneStage: [12.5, 11], laneLabel: [12.5, 11], laneCell: [11.5, 10.5],
   phaseTitle: [14, 12], phasePoint: [13, 11],
   chart: [12, 11], schedule: [12, 11],
+  statValue: [44, 28], statLabel: [14, 12], statSub: [12, 11],     // stat: big numbers
+  nodeHead: [16, 13], nodeTitle: [13, 11.5], nodeText: [12, 11],    // hub, tree, compare
+  timeWhen: [12.5, 11], timeTitle: [13.5, 11.5], timeText: [12, 11], // timeline
 };
 
 module.exports = { GRID, COLORS, FONTS, TYPE, MIN_BODY };

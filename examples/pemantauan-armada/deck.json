@@ -1,0 +1,460 @@
+{
+ "title": "Sistem Pemantauan Armada",
+ "lang": "id",
+ "audience": "manajer operasional perusahaan distribusi yang belum pernah melihat sistem ini",
+ "purpose": "Audiens setuju menjalankan uji coba tiga bulan di satu cabang",
+ "known": [
+  "GPS"
+ ],
+ "design": "biru-kristal",
+ "brand": "contoh",
+ "tagline": "Sistem Pemantauan Armada",
+ "footer": {
+  "left": "Sistem Pemantauan Armada | Desember 2026",
+  "right": "ARMADA • BIAYA • KESELAMATAN"
+ },
+ "slides": [
+  {
+   "page": "cover",
+   "kicker": "Usulan uji coba",
+   "title": [
+    "Pemantauan Armada",
+    "dalam Satu Layar"
+   ],
+   "subtitle": "Untuk perusahaan distribusi dengan 200 truk di lima cabang",
+   "meta": "Jakarta, Desember 2026",
+   "art": {
+    "gen": "a delivery truck on a road, a map pin above it, and a dispatcher screen with a route map",
+    "name": "truk-dan-peta"
+   },
+   "notes": "Buka dengan masalah yang dirasakan audiens: truk tidak terlihat posisinya setelah keluar gudang."
+  },
+  {
+   "page": "content",
+   "title": [
+    "Ringkasan:",
+    "Uji Coba Tiga Bulan di Satu Cabang"
+   ],
+   "message": "Kami mengusulkan uji coba tiga bulan di satu cabang dengan 40 truk sebelum memutuskan pemakaian penuh.",
+   "blocks": [
+    {
+     "type": "stat",
+     "hl": 3,
+     "items": [
+      {
+       "icon": "truck",
+       "value": "40 truk",
+       "label": "Ikut uji coba",
+       "sub": "Satu cabang, rute dalam kota dan luar kota"
+      },
+      {
+       "icon": "calendar-days",
+       "value": "3 bulan",
+       "label": "Lama uji coba",
+       "sub": "Cukup untuk melihat pola biaya bulanan"
+      },
+      {
+       "icon": "fuel",
+       "value": "Turun 8%",
+       "label": "Target bahan bakar per 100 km",
+       "sub": "Dibandingkan pemakaian bulan Januari 2027"
+      }
+     ]
+    },
+    {
+     "type": "lead",
+     "label": "Yang kami minta",
+     "icon": "hand-helping",
+     "text": "Persetujuan uji coba di Cabang Timur mulai Februari 2027",
+     "sub": "Keputusan pemakaian di lima cabang diambil dari hasil uji coba"
+    }
+   ]
+  },
+  {
+   "page": "divider",
+   "kicker": "Bagian 01",
+   "title": "Kebutuhan",
+   "subtitle": "Apa yang sulit dilakukan hari ini",
+   "items": [
+    "Posisi truk",
+    "Biaya bahan bakar",
+    "Keselamatan"
+   ],
+   "art": {
+    "gen": "a warehouse loading dock with trucks leaving and a supervisor holding a clipboard",
+    "name": "gudang-dan-truk"
+   }
+  },
+  {
+   "page": "content",
+   "title": [
+    "Setelah Keluar Gudang,",
+    "Truk dan Biayanya Tidak Terlihat"
+   ],
+   "message": "Hari ini posisi dan kondisi truk hanya diketahui lewat telepon ke pengemudi; dengan sistem semuanya terlihat langsung.",
+   "blocks": [
+    {
+     "type": "compare",
+     "left": {
+      "icon": "phone",
+      "label": "Hari ini",
+      "items": [
+       "Posisi truk ditanyakan lewat telepon",
+       "Keterlambatan diketahui setelah pelanggan mengeluh",
+       "Pemakaian bahan bakar dicatat manual",
+       "Mengemudi berbahaya tidak terpantau"
+      ]
+     },
+     "right": {
+      "icon": "monitor",
+      "label": "Dengan sistem",
+      "items": [
+       "Posisi semua truk terlihat di peta",
+       "Peringatan saat truk keluar rute atau terlambat",
+       "Bahan bakar terbaca dari sensor",
+       "Pengereman mendadak tercatat per pengemudi"
+      ]
+     }
+    },
+    {
+     "type": "picture",
+     "image": {
+      "gen": "a dispatcher on the phone looking at a paper map with question marks",
+      "name": "operator-telepon"
+     }
+    }
+   ]
+  },
+  {
+   "page": "divider",
+   "kicker": "Bagian 02",
+   "title": "Solusi",
+   "subtitle": "Satu sistem untuk posisi, biaya, dan keselamatan",
+   "items": [
+    "Modul",
+    "Cara kerja",
+    "Akses"
+   ],
+   "art": {
+    "gen": "a control room with a large wall screen showing a map with truck icons",
+    "name": "ruang-kendali"
+   }
+  },
+  {
+   "page": "content",
+   "title": [
+    "Enam Fungsi",
+    "dalam Satu Sistem"
+   ],
+   "message": "Posisi, rute, bahan bakar, perilaku pengemudi, perawatan, dan laporan ada di satu sistem dengan satu login.",
+   "blocks": [
+    {
+     "type": "hub",
+     "center": {
+      "icon": "layers",
+      "label": "Pemantauan Armada",
+      "sub": "satu sistem untuk semua cabang"
+     },
+     "items": [
+      {
+       "icon": "map-pin",
+       "title": "Posisi langsung",
+       "text": "Semua truk di satu peta"
+      },
+      {
+       "icon": "route",
+       "title": "Rute",
+       "text": "Peringatan saat keluar rute"
+      },
+      {
+       "icon": "fuel",
+       "title": "Bahan bakar",
+       "text": "Pemakaian per truk per hari"
+      },
+      {
+       "icon": "gauge",
+       "title": "Cara mengemudi",
+       "text": "Ngebut dan rem mendadak"
+      },
+      {
+       "icon": "wrench",
+       "title": "Perawatan",
+       "text": "Pengingat servis dari jarak tempuh"
+      },
+      {
+       "icon": "file-chart-column",
+       "title": "Laporan",
+       "text": "Ringkasan mingguan per cabang"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "content",
+   "title": [
+    "Data Mengalir dari Truk",
+    "ke Layar Pengawas"
+   ],
+   "message": "Alat di truk mengirim data lewat jaringan seluler ke sistem, lalu pengawas dan manajer melihatnya di layar masing-masing.",
+   "blocks": [
+    {
+     "type": "arch",
+     "links": [
+      "Seluler",
+      "Internet",
+      "Login"
+     ],
+     "layers": [
+      {
+       "label": "Di truk",
+       "icon": "truck",
+       "items": [
+        "Alat pelacak",
+        "Sensor bahan bakar",
+        "Tombol darurat"
+       ]
+      },
+      {
+       "label": "Jaringan",
+       "icon": "signal",
+       "items": [
+        "Seluler 4G",
+        "Simpan dulu saat sinyal hilang"
+       ]
+      },
+      {
+       "label": "Sistem pemantauan",
+       "sub": "Yang kami sediakan",
+       "icon": "layers",
+       "hl": true,
+       "items": [
+        {
+         "t": "Penerimaan data",
+         "icon": "inbox"
+        },
+        {
+         "t": "Peta langsung",
+         "icon": "map"
+        },
+        {
+         "t": "Peringatan",
+         "icon": "bell"
+        },
+        {
+         "t": "Penyimpanan",
+         "icon": "database"
+        },
+        {
+         "t": "Laporan",
+         "icon": "file-text"
+        },
+        {
+         "t": "Hak akses",
+         "icon": "key-round"
+        }
+       ]
+      },
+      {
+       "label": "Pengguna",
+       "icon": "users",
+       "items": [
+        "Pengawas cabang",
+        "Manajer operasional",
+        "Bagian keuangan"
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "label": "Keamanan",
+       "icon": "shield-check",
+       "items": [
+        "Login per pengguna",
+        "Data tersimpan di Indonesia",
+        "Catatan akses"
+       ],
+       "from": 1,
+       "to": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "content",
+   "title": [
+    "Tiap Cabang Hanya Melihat",
+    "Truknya Sendiri"
+   ],
+   "message": "Kantor pusat melihat semua truk, sedangkan pengawas dan admin tiap cabang hanya melihat truk cabangnya.",
+   "blocks": [
+    {
+     "type": "tree",
+     "root": {
+      "icon": "building-2",
+      "label": "Kantor pusat",
+      "sub": "Semua cabang dan laporan gabungan"
+     },
+     "children": [
+      {
+       "icon": "warehouse",
+       "label": "Cabang Timur",
+       "sub": "40 truk, ikut uji coba",
+       "items": [
+        "Akses: pengawas cabang",
+        "Akses: admin cabang"
+       ]
+      },
+      {
+       "icon": "warehouse",
+       "label": "Empat cabang lain",
+       "sub": "160 truk",
+       "items": [
+        "Bergabung setelah uji coba",
+        "Akses yang sama per cabang"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "divider",
+   "kicker": "Bagian 03",
+   "title": "Uji Coba",
+   "subtitle": "Tiga bulan, satu cabang, hasil terukur",
+   "items": [
+    "Jadwal",
+    "Ukuran keberhasilan",
+    "Langkah berikutnya"
+   ],
+   "art": {
+    "gen": "a calendar, a checklist and a small truck model on a desk",
+    "name": "rencana-uji-coba"
+   }
+  },
+  {
+   "page": "content",
+   "title": [
+    "Tiga Bulan, Hasilnya",
+    "Dibandingkan dengan Januari"
+   ],
+   "message": "Uji coba berjalan tiga bulan dan hasilnya dibandingkan dengan catatan bulan Januari pada tiga ukuran.",
+   "blocks": [
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "when": "Januari",
+       "title": "Catatan awal",
+       "text": "Bahan bakar dan keterlambatan dicatat seperti biasa"
+      },
+      {
+       "when": "Februari",
+       "title": "Pasang dan latih",
+       "text": "Alat di 40 truk, pelatihan pengawas, admin, dan pengemudi"
+      },
+      {
+       "when": "Maret",
+       "title": "Berjalan penuh",
+       "text": "Laporan mingguan ke kantor pusat"
+      },
+      {
+       "when": "April",
+       "title": "Evaluasi",
+       "text": "Tiga ukuran dibandingkan dengan Januari",
+       "hl": true
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ukuran keberhasilan",
+     "icon": "target",
+     "columns": [
+      "Ukuran",
+      "Catatan Januari",
+      "Target April"
+     ],
+     "rows": [
+      [
+       "Bahan bakar per 100 km",
+       "Dari kuitansi",
+       "Turun 8%"
+      ],
+      [
+       "Pengiriman terlambat",
+       "Dari keluhan pelanggan",
+       "Turun 20%"
+      ],
+      [
+       "Rem mendadak per 100 km",
+       "Belum tercatat",
+       "Tercatat sejak Februari"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "page": "content",
+   "title": [
+    "Langkah Berikutnya",
+    "Setelah Pertemuan Ini"
+   ],
+   "message": "Kalau disetujui hari ini, persiapan berjalan di Januari dan uji coba mulai Februari 2027.",
+   "takeaway": {
+    "lead": "Keputusan yang diminta:",
+    "text": "persetujuan uji coba di Cabang Timur."
+   },
+   "blocks": [
+    {
+     "type": "phases",
+     "lastHl": true,
+     "items": [
+      {
+       "title": "Persetujuan",
+       "points": [
+        "Hari ini"
+       ]
+      },
+      {
+       "title": "Kunjungan cabang",
+       "points": [
+        "Melihat gudang dan rute, minggu kedua Januari"
+       ]
+      },
+      {
+       "title": "Catatan Januari",
+       "points": [
+        "Bahan bakar dan keterlambatan sebagai pembanding"
+       ]
+      },
+      {
+       "title": "Mulai uji coba",
+       "points": [
+        "Februari 2027, 40 truk Cabang Timur"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "page": "closing",
+   "title": "Terima Kasih",
+   "subtitle": "Kami siap mulai dari satu cabang",
+   "contacts": [
+    [
+     "mail",
+     "nama@perusahaan.co.id"
+    ],
+    [
+     "phone",
+     "0812-0000-0000"
+    ]
+   ]
+  }
+ ]
+}

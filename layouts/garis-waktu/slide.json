@@ -1,0 +1,20 @@
+{
+ "group": "5 alur dan rencana",
+ "order": 3,
+ "about": "Lima titik waktu pada satu garis, titik terakhir ditonjolkan",
+ "use": "Masa simpan data, tonggak proyek, rencana per tahun",
+ "slide": {
+  "page": "content",
+  "title": ["Data Disimpan Bertingkat", "Selama Lima Tahun"],
+  "message": "Data pindah ke penyimpanan yang lebih murah seiring umurnya, lalu dihapus otomatis.",
+  "blocks": [
+   { "type": "timeline", "items": [
+    { "when": "Hari 1", "title": "Direkam", "text": "Masuk ke penyimpanan cepat" },
+    { "when": "Bulan 3", "title": "Diarsipkan", "text": "Pindah ke penyimpanan hemat" },
+    { "when": "Tahun 1", "title": "Dicadangkan", "text": "Salinan kedua di lokasi lain" },
+    { "when": "Tahun 3", "title": "Ditinjau", "text": "Data yang masih diperlukan ditandai" },
+    { "when": "Tahun 5", "title": "Dihapus", "text": "Otomatis, kecuali yang ditahan untuk audit", "hl": true }
+   ] }
+  ]
+ }
+}

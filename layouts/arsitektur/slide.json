@@ -1,0 +1,33 @@
+{
+ "group": "5 alur dan rencana",
+ "order": 0,
+ "about": "Lapisan dari sumber data sampai pengguna dengan panah, lingkup yang ditawarkan ditonjolkan, pita keamanan di bawah",
+ "use": "Arsitektur tingkat tinggi: komponen sistem dan hubungannya",
+ "slide": {
+  "page": "content",
+  "title": ["Arsitektur Tingkat Tinggi", "dari Sumber Data sampai Pengguna"],
+  "subtitle": "Contoh isi. Lapisan, komponen, dan panah mengikuti sistem yang dibahas.",
+  "columns": [
+   {
+    "blocks": [
+     {
+      "type": "arch",
+      "links": ["Internet", "HTTPS", "Login"],
+      "layers": [
+       { "label": "Sumber data", "icon": "smartphone", "items": ["Perangkat lapangan", "Unggah manual", "Sistem lain"] },
+       { "label": "Jaringan", "icon": "wifi", "items": ["Seluler", "Jaringan kantor"] },
+       { "label": "Nama Aplikasi", "sub": "Lingkup yang ditawarkan", "icon": "layers", "hl": true, "items": [
+        { "t": "Penerimaan data", "icon": "inbox" }, { "t": "Pengolahan", "icon": "cpu" }, { "t": "Penyimpanan", "icon": "database" },
+        { "t": "Dashboard", "icon": "layout-dashboard" }, { "t": "Laporan", "icon": "file-text" }, { "t": "API", "icon": "plug" }
+       ] },
+       { "label": "Pengguna", "icon": "users", "items": ["Operator", "Supervisor", "Manajemen"] }
+      ],
+      "bands": [
+       { "label": "Keamanan", "icon": "shield-check", "items": ["Login tunggal", "Hak akses per peran", "Audit log"], "from": 1, "to": 4 }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

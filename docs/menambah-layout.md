@@ -12,7 +12,7 @@ Layout adalah contoh slide yang tersusun dari blok yang sudah ada. Tidak perlu m
      "group": "4 perbandingan",
      "about": "Dua tabel berdampingan",
      "use": "Membandingkan dua kelompok data",
-     "slide": { "page": "content", "title": ["Judul", "baris kedua"], "columns": [] }
+     "slide": { "page": "content", "title": ["Judul", "baris kedua"], "message": "Satu kalimat pesannya", "blocks": [] }
    }
    ```
 
@@ -41,5 +41,6 @@ module.exports = {
 
 - `x, y, w, h` adalah ruang di dalam kartu, dalam inci. Kartu dan labelnya sudah digambar.
 - Tambahkan `bare: () => true` kalau blok tidak memakai kartu.
+- Supaya harness bisa menyusunnya dari isi, blok boleh memiliki `prefer(kit, b, H)`, lebar yang diinginkan dalam inci, dan `need(kit, b, w)`, tinggi yang dibutuhkan isinya pada lebar `w`. Tanpa keduanya, blok mengisi ruang yang tersisa. Blok yang harus selebar slide (diagram, garis waktu) dimasukkan ke `WIDE` di `engine/layout.js`.
 - Ambil warna dari `kit.pal` dan ukuran huruf dari `type` di `engine/tokens.js`, supaya semua design ikut menyesuaikan.
 - Setiap blok harus punya contoh di `layouts/`. `npm test` gagal kalau belum ada.

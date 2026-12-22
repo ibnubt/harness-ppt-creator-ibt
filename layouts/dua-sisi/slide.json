@@ -1,0 +1,17 @@
+{
+ "group": "4 perbandingan",
+ "order": 1,
+ "about": "Cara lama di kiri, cara baru di kanan yang ditonjolkan, panah di tengah",
+ "use": "Sebelum dan sesudah, masalah dan solusi",
+ "slide": {
+  "page": "content",
+  "title": ["Dari Berkas Terpisah", "ke Satu Tempat"],
+  "message": "Bukti lapangan yang tadinya tersebar kini tersimpan di satu tempat dan bisa dicari.",
+  "blocks": [
+   { "type": "compare", "arrow": "dengan platform",
+    "left": { "icon": "folder-open", "label": "Sekarang", "items": ["Foto dan video tersebar di ponsel petugas", "Laporan dikirim lewat pesan", "Sulit membuktikan waktu dan lokasi", "Pencarian bisa makan berhari-hari"] },
+    "right": { "icon": "database", "label": "Dengan platform", "items": ["Semua bukti masuk ke satu penyimpanan", "Terhubung ke penugasan dan laporan", "Waktu dan lokasi tercatat otomatis", "Dicari dalam hitungan detik"] } },
+   { "type": "picture", "image": "illustrations/kertas-ke-digital.png" }
+  ]
+ }
+}
