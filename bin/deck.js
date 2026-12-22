@@ -100,6 +100,18 @@ async function testCutter() {
   return 0;
 }
 
+/** every Lucide icon must stay a valid picture in both icon styles */
+async function testIcons() {
+  const React = require('react'), { renderToStaticMarkup } = require('react-dom/server'), LU = require('react-icons/lu'), { duo } = require('../engine/draw');
+  const broken = Object.keys(LU).filter(n => n.startsWith('Lu')).filter(n => {
+    const svg = duo(renderToStaticMarkup(React.createElement(LU[n], { size: 256, color: '#000' })), 'abcdef');
+    return svg.match(/<[a-z]+\b[^>]*>/g).some(tag => { const names = [...tag.matchAll(/\s([\w-]+)=/g)].map(m => m[1]); return new Set(names).size < names.length; });
+  });
+  if (broken.length) { console.log(`GAGAL ikon duotone rusak: ${broken.join(', ')}`); return 1; }
+  console.log('ok    semua ikon Lucide');
+  return 0;
+}
+
 async function test() {
   const all = layouts(), slides = all.map(l => l.slide);
   let bad = 0;
@@ -110,7 +122,7 @@ async function test() {
   }
   const used = new Set(slides.flatMap(s => (s.columns || []).flatMap(c => c.blocks.map(b => b.type))));
   for (const b of Object.keys(BLOCKS)) if (!used.has(b)) { console.log(`GAGAL blok "${b}" belum punya contoh di layouts/`); bad++; }
-  bad += await testCutter();
+  bad += await testCutter() + await testIcons();
   if (bad) process.exitCode = 1;
 }
 

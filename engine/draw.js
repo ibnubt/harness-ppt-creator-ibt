@@ -4,6 +4,12 @@ const sharp = require('sharp'), React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server'), LU = require('react-icons/lu');
 const { GRID } = require('./tokens');
 
+// duotone: closed shapes get a light fill under the navy outline. Shapes that bring their own fill
+// (the small dots in key-round, tag, vault and others) keep it: a second fill attribute breaks the SVG.
+const duo = (svg, color) => svg
+  .replace(/<(rect|circle|ellipse|polygon)\b([^>]*)>/g, (m, tag, a) => (/\sfill=/.test(a) ? m : `<${tag} fill="#${color}" fill-opacity="0.55"${a}>`))
+  .replace(/<path\b([^>]*)>/g, (m, a) => (/\sfill=/.test(a) || !/\sd="[^"]*[zZ]"/.test(a) ? m : `<path fill="#${color}" fill-opacity="0.55"${a}>`));
+
 const luName = n => (/^Lu[A-Z]/.test(n) ? n : 'Lu' + String(n).split(/[-_\s]+/).map(p => p[0].toUpperCase() + p.slice(1)).join(''));
 
 module.exports = kit => {
@@ -22,20 +28,16 @@ module.exports = kit => {
     if (!k) kit.warn('ikon', `"${n}" bukan nama ikon Lucide; digambar sebagai lingkaran`);
     return renderToStaticMarkup(React.createElement(k || LU.LuCircle, { size: px, color: '#' + color, strokeWidth: 2 }));
   };
-  // duotone: navy outline, closed shapes filled with the light accent
-  const duo = svg => svg
-    .replace(/<(rect|circle|ellipse|polygon)\b/g, `<$1 fill="#${pal.accent2}" fill-opacity="0.55"`)
-    .replace(/<path d="([^"]*[zZ])"/g, `<path fill="#${pal.accent2}" fill-opacity="0.55" d="$1"`);
   async function icon(s, n, x, y, d, color = pal.accent) {
     if (!n) return;
-    if (duotone && color !== 'FFFFFF') return s.addImage({ path: await svgPng(`icd-${luName(n)}-${pal.accent2}-${pal.navy}`, duo(iconSvg(n, pal.navy, 256))), x, y, w: d, h: d });
+    if (duotone && color !== 'FFFFFF') return s.addImage({ path: await svgPng(`icd-${luName(n)}-${pal.accent2}-${pal.navy}`, duo(iconSvg(n, pal.navy, 256), pal.accent2)), x, y, w: d, h: d });
     s.addImage({ path: await svgPng(`ic-${luName(n)}-${color}`, iconSvg(n, color, 256)), x, y, w: d, h: d });
   }
   /** an icon on a round light disc */
   async function disc(s, n, x, y, d) {
     if (!n) return;
     const ring = duotone ? ` stroke="#${pal.accent2}" stroke-opacity="0.45" stroke-width="5"` : '';
-    const ic = duotone ? duo(iconSvg(n, pal.navy, 136)).replace('<svg', '<svg x="60" y="60"') : iconSvg(n, pal.accent, 120).replace('<svg', '<svg x="68" y="68"');
+    const ic = duotone ? duo(iconSvg(n, pal.navy, 136), pal.accent2).replace('<svg', '<svg x="60" y="60"') : iconSvg(n, pal.accent, 120).replace('<svg', '<svg x="68" y="68"');
     const key = `disc-${duotone ? 'd' : 'l'}-${luName(n)}-${pal.tint}-${pal.accent}-${pal.accent2}-${pal.navy}`;
     s.addImage({ path: await svgPng(key, `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><circle cx="128" cy="128" r="124" fill="#${pal.tint}"${ring}/>${ic}</svg>`), x, y, w: d, h: d });
   }
@@ -110,3 +112,5 @@ module.exports = kit => {
 
   return { svgPng, icon, disc, gradient, glow, card, panel, hline, vline, accentBar, findPic, fitPic, photo, placeholder };
 };
+module.exports.duo = duo;
+module.exports.luName = luName;
